@@ -640,7 +640,7 @@ def build(app_id, language='en', hmi='ID7'):
 
     manifest = manifest_for(json.loads(json.dumps(spec)), hmi)
     xml, uidesc, strings, state_ids = build_ui_id8(spec) if hmi == 'ID8' else build_ui(spec, language)
-    unicode_resources(uidesc, strings, language)
+    unicode_resources(uidesc, strings, language, app_id=src_id)
     if hmi == 'ID8':
         # the string bundle as IterioDev's iDrive 8 apps have it: the page's own texts only (the kit writes plain
         # ASCII into the page's status lines there, never through the dynamic string slots)
@@ -733,7 +733,7 @@ def build(app_id, language='en', hmi='ID7'):
     if hmi == 'ID8':
         rt_spec['hmi'] = 'ID8'          # the kit's iDrive 8 profile (display.js, mgu.js)
     json.dump(rt_spec, open(os.path.join(src, 'javascript', 'kit', 'app-spec.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
-    locale = {'language': language, 'strings': load_locale(language)}
+    locale = {'language': language, 'strings': load_locale(language, src_id)}
     if credit(language):
         locale['credit'] = credit(language)['corner']
     json.dump(locale, open(os.path.join(src, 'javascript', 'kit', 'locale.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
